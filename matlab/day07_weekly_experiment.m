@@ -2,8 +2,8 @@
 % Fill in your predictions in the notebook BEFORE reading the output.
 p = volume1_parameters();
 t = (0:p.dt:6)'; masses = [1 2 4];
-model_path = fullfile(project_root,'simulink','v1_weekly.slx');
-assert(exist(model_path,'file')==2,'Build v1_weekly first.');
+model_path = which('v1_weekly.slx');
+assert(~isempty(model_path) || bdIsLoaded('v1_weekly'), 'Build v1_weekly first.');
 load_system(model_path);
 metrics = zeros(numel(masses),8); Z = zeros(numel(t),numel(masses));
 for k = 1:numel(masses)
